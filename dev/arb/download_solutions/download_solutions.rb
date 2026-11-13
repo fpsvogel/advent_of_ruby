@@ -1,4 +1,3 @@
-require "debug"
 require "dotenv"
 require "faraday"
 require "faraday/retry"

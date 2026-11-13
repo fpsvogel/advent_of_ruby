@@ -8,14 +8,12 @@ module Arb
           others/**/*
           .env
         END
-        ".ruby-version" => "3.3.0\n",
+        ".ruby-version" => "4.0.9\n",
         "Gemfile" => <<~END,
           source "https://rubygems.org"
           ruby file: ".ruby-version"
         END
         File.join("spec", "spec_helper.rb") => <<~END
-          require "debug"
-
           Dir[File.join(__dir__, "..", "src", "**", "*.rb")].each do |file|
             require file
           end

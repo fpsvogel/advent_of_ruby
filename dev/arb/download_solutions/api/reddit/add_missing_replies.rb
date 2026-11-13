@@ -25,7 +25,6 @@ module Arb
                 parent_id: comment[:id]
               )
             params.original_comments += comments_from_more_children
-            debugger unless more_children_from_more_children.empty?
             params.original_comments += more_children_from_more_children
 
             children = params.original_comments.filter { it[:parent_id] == comment[:id] }

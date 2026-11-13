@@ -1,6 +1,5 @@
 require "benchmark"
 require "date"
-require "debug"
 require "dotenv"
 require "faraday"
 require "open3"

@@ -12,7 +12,6 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= #{File.read(".ruby-version")[/\d+\.\d+/]}" # e.g. "3.4" from "3.4.8"
 
   spec.add_runtime_dependency "benchmark", "~> 0.4"
-  spec.add_runtime_dependency "debug", "~> 1.0"
   spec.add_runtime_dependency "dotenv", "~> 3.0"
   spec.add_runtime_dependency "faraday", "~> 2.0"
   spec.add_runtime_dependency "faraday-retry", "~> 2.0"
@@ -22,7 +21,7 @@ Gem::Specification.new do |spec|
   spec.add_runtime_dependency "reverse_markdown", "~> 2.0"
   spec.add_runtime_dependency "rspec", "~> 3.0"
   spec.add_runtime_dependency "thor", "~> 1.0"
-  spec.add_runtime_dependency "vcr", "~> 6.0"
+  spec.add_runtime_dependency "vcr", "~> 6.4"
   spec.add_runtime_dependency "yaml", "~> 0.4.0"
 
   spec.metadata["allowed_push_host"] = "https://rubygems.org"

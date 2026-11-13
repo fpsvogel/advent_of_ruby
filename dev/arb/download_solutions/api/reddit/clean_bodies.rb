@@ -18,7 +18,6 @@ module Arb
           end
 
           private_class_method def self.clean_body!(comment, languages)
-            debugger if comment[:author] == "doromin"
             comment[:body] = preclean_markdown(comment[:body], languages)
               .then { |body_markdown| MARKDOWN_PARSER.render(body_markdown) }
               .then { |body_html| to_cleaned_markdown(body_html, languages) }
