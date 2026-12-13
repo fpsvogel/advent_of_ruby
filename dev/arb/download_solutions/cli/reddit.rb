@@ -6,7 +6,7 @@ module Arb
           if year.nil?
             raise InputError, "Year must be specified when day is specified."
           end
-          Arb::Util.validate_year_and_day(year:, day:)
+          validate_year_and_day(year:, day:)
         end
 
         language_names = PASTEL.blue(languages.join(", "))
@@ -16,17 +16,12 @@ module Arb
         language_directory = File.join("data", "solutions", "reddit", languages.join("-"))
         Dir.mkdir(language_directory) unless Dir.exist?(language_directory)
 
-        years_and_max_days = Arb::Util.years_and_max_days
-        if year
-          years_and_max_days = years_and_max_days.slice(year)
-        end
-
-        years_and_max_days.each do |current_year, max_day|
+        years_and_max_days(year:).each do |current_year, max_day|
           year_directory = File.join("data", "solutions", "reddit", languages.join("-"), current_year.to_s)
           Dir.mkdir(year_directory) unless Dir.exist?(year_directory)
 
           (day || 1).upto(day || max_day) do |current_day|
-            path = File.join("data", "solutions", "reddit", languages.join("-"), year.to_s, "#{current_day.to_s.rjust(2, "0")}.yml")
+            path = File.join("data", "solutions", "reddit", languages.join("-"), current_year.to_s, "#{current_day.to_s.rjust(2, "0")}.yml")
 
             if File.exist?(path) && !force
               puts PASTEL.yellow("Skipping #{PASTEL.yellow.bold("#{current_year}##{current_day.to_s.rjust(2, "0")}")} as it already exists.")

@@ -1,21 +1,13 @@
 require "bundler/setup"
 require "vcr"
 
-ENV["TEST_ENV"] = "true"
-
-RSpec::Matchers.define_negated_matcher :not_change, :change
-RSpec::Matchers.define_negated_matcher :not_include, :include
-RSpec::Matchers.define_negated_matcher :not_raise_error, :raise_error
-RSpec::Matchers.define_negated_matcher :not_be_empty, :be_empty
-RSpec::Matchers.define_negated_matcher :not_include_ignoring_colors_and_spacing, :include_ignoring_colors_and_spacing
-
 RSpec::Matchers.define :include_ignoring_colors_and_spacing do |expected|
   match do |actual|
     ignore_colors_and_spacing(actual).include?(ignore_colors_and_spacing(expected))
   end
 
   failure_message do |actual|
-    "expected that output ignoring colors would include:\n#{ignore_colors_and_spacing(expected)}\nbut got:\n#{ignore_colors_and_spacing(actual)}"
+    "expected that output would include:\n#{ignore_colors_and_spacing(expected)}\nbut got:\n#{ignore_colors_and_spacing(actual)}"
   end
 
   def ignore_colors_and_spacing(string)

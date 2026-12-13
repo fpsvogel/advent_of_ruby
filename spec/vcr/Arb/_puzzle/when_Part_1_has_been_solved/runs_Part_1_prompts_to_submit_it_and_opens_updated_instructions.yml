@@ -1,0 +1,77 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://adventofcode.com/2017/day/1/input
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Cookie:
+      - session=stubbed_session_cookie
+      User-Agent:
+      - github.com/fpsvogel/advent_of_ruby by fps.vogel@gmail.com
+  response:
+    status:
+      code: 500
+      message: Internal Server Error
+    headers:
+      date:
+      - Wed, 16 Dec 2026 11:06:12 GMT
+      content-type:
+      - text/html; charset=iso-8859-1
+      content-length:
+      - '532'
+      connection:
+      - keep-alive
+      server:
+      - Apache
+    body:
+      encoding: ISO-8859-1
+      string: "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>500
+        Internal Server Error</title>\n</head><body>\n<h1>Internal Server Error</h1>\n<p>The
+        server encountered an internal error or\nmisconfiguration and was unable to
+        complete\nyour request.</p>\n<p>Please contact the server administrator at
+        \n webmaster@localhost to inform them of the time this error occurred,\n and
+        the actions you performed just before this error.</p>\n<p>More information
+        about this error may be available\nin the server error log.</p>\n</body></html>\n"
+  recorded_at: Wed, 16 Dec 2026 11:06:12 GMT
+- request:
+    method: post
+    uri: https://adventofcode.com/2017/day/1/answer
+    body:
+      encoding: UTF-8
+      string: level=1&answer=0
+    headers:
+      Cookie:
+      - session=stubbed_session_cookie
+      User-Agent:
+      - github.com/fpsvogel/advent_of_ruby by fps.vogel@gmail.com
+      Content-Type:
+      - application/x-www-form-urlencoded
+  response:
+    status:
+      code: 500
+      message: Internal Server Error
+    headers:
+      date:
+      - Wed, 16 Dec 2026 11:06:13 GMT
+      content-type:
+      - text/html; charset=iso-8859-1
+      content-length:
+      - '532'
+      connection:
+      - keep-alive
+      server:
+      - Apache
+    body:
+      encoding: ISO-8859-1
+      string: "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>500
+        Internal Server Error</title>\n</head><body>\n<h1>Internal Server Error</h1>\n<p>The
+        server encountered an internal error or\nmisconfiguration and was unable to
+        complete\nyour request.</p>\n<p>Please contact the server administrator at
+        \n webmaster@localhost to inform them of the time this error occurred,\n and
+        the actions you performed just before this error.</p>\n<p>More information
+        about this error may be available\nin the server error log.</p>\n</body></html>\n"
+  recorded_at: Wed, 16 Dec 2026 11:06:13 GMT
+recorded_with: VCR 6.4.1

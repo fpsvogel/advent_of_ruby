@@ -1,3 +1,9 @@
+## TODO
+
+- remove `arb run --spec` option (give `arb spec` year/day args instead)
+- C solutions
+- before: lib 911, spec 780, dev 846, bin 60
+
 ## [0.4.1] - 2026-02-18
 
 - Added `arb spec` command for running specs for all solutions.

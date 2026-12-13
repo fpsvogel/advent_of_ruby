@@ -6,7 +6,7 @@ module Arb
           if year.nil?
             raise InputError, "Year must be specified when day is specified."
           end
-          Arb::Util.validate_year_and_day(year:, day:)
+          validate_year_and_day(year:, day:)
         end
 
         author_name = author.nil? ? "all authors" : PASTEL.blue(author)
@@ -24,17 +24,12 @@ module Arb
           end
         end
 
-        years_and_max_days = Arb::Util.years_and_max_days
-        if year
-          years_and_max_days = years_and_max_days.slice(year)
-        end
-
         authors = repos.keys
         authors.each do |author|
           author_directory = File.join(github_directory, author)
           Dir.mkdir(author_directory) unless Dir.exist?(author_directory)
 
-          years_and_max_days.each do |current_year, max_day|
+          years_and_max_days(year:).each do |current_year, max_day|
             year_directory = File.join(author_directory, current_year.to_s)
 
             existing_solutions =

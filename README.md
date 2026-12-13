@@ -1,12 +1,13 @@
 # Advent of Ruby
 
-There are [lots of CLI tools for doing Advent of Code in Ruby](#prior-art). Why make another?
+A library and CLI for doing Advent of Code in Ruby.
+
+There are [lots of CLI tools like this](#prior-art). Why make another?
 
 This one does a few things differently:
 
-- It **shows other people's solutions**. This was inspired by [Exercism's community solutions](https://exercism.org/tracks/ruby/exercises/circular-buffer/solutions).
-- It's geared toward **leisurely solving puzzles across all years**. You *can* use it for the competition in December, but I didn't build it with that in mind.
-- It has **a magically simple CLI**, which mostly involves spamming the `arb` command.
+- It **shows other people's solutions**. This was inspired by Exercism's community solutions ([example](https://exercism.org/tracks/ruby/exercises/circular-buffer/solutions)).
+- It's geared toward **leisurely solving puzzles across all years**, though you *can* use it for the competition in December.
 - It uses **Git instead of a database** to track the user's progress and current state.
 
 ## Installation
@@ -17,67 +18,89 @@ gem install advent_of_ruby
 
 ## Usage
 
-In a directory where you want to store your solutions, run the command `arb` and follow the prompts.
+To work on a puzzle, create a file named for its year and day, in the format "YYYY_DD.rb", and call `Arb.puzzle` in it:
 
-### Demo
+```ruby
+# 2026_01.rb
+require "arb"
+Arb.puzzle
+```
 
-https://github.com/user-attachments/assets/e9a868c5-1867-4704-9da5-79aa3b0def89
+This downloads the puzzle input and instructions into the same directory.
 
-### Other solutions
+Then add your solution, as well as test input and output from the puzzle instructions:
 
-Here's what it looks like to peruse other people's solutions. Solutions from Reddit and [a few GitHub repos](#arb-bootstrap-year-day) are gathered together in a Markdown file, which in this example is viewed in VS Code's Markdown preview.
+```ruby
+def part_1(input) # `input` is a string
+  # your solution here...
+end
 
-![image](https://github.com/user-attachments/assets/1c2330e8-ff57-4669-bfe0-dcb05ae89bea)
+test = ["test input", 1234]
 
-## Commands
+require "arb"
+Arb.puzzle(*test)
+```
 
-Shortcuts:
+If the test passes, your solution will run against the real input and you'll be prompted to submit the answer.
 
-- Any command can be abbreviated with its first letter, e.g. `arb b` for `arb bootstrap`.
-- Just `arb` is short for `arb run`.
-- `arb help` shows a summary of each command.
+If you get stuck, return `:help` to see other people's solutions:
 
-### `arb bootstrap [YEAR] [DAY]`
+```ruby
+def part_1(input)
+  :help
+end
 
-- Downloads the input and instructions files for the given day.
-- Creates a solution file and a spec file for the given day.
-  - If the current directory contains `.rubocop.yml` or a Gemfile specifying `rubocop`, then the new solution and spec files are auto-formatted using RuboCop.
-- Creates two files (one for each puzzle part) with other people's solutions from [/r/adventofcode](https://www.reddit.com/r/adventofcode) and these repos:
-  - <https://github.com/ahorner/advent-of-code>
-  - <https://github.com/eregon/adventofcode>
-  - <https://github.com/erikw/advent-of-code-solutions>
-  - <https://github.com/gchan/advent-of-code-ruby>
-  - <https://github.com/ZogStriP/adventofcode>
-- *If both arguments are omitted, it bootstraps the next puzzle, i.e. the puzzle after the one that was last committed to Git.*
-- *If only the day argument is omitted, it bootstraps the next puzzle of the given year.*
-- Opens all of the new files using `editor_command` in `config.yml`.
+test = ["test input", 1234]
 
-### `arb run [YEAR] [DAY]`
+require "arb"
+Arb.puzzle(*test)
+```
 
-- Runs specs for the given day.
-- If specs pass, also runs the currently in-progress part (Part One or Part Two) of the given day.
-- If you're seeing specs run when you want to run only the real input, or vice versa, add one of the following flags:
-  - `--spec` (`-s`) runs only the specs. (To run only Part One or Part Two specs, in the spec file change `it` to `xit` on the other part's example to skip it.)
-  - `--one` (`-o`) runs only Part One with the real input.
-  - `--two` (`-t`) runs only Part Two with the real input.
-- Optionally submits the answer, via a prompt that appears if specs pass and the answer has not already been submitted.
-- *If both arguments are omitted, it runs the puzzle that is untracked in Git, if any.*
+After you submit a correct answer for Part One, Part Two instructions will be downloaded and you can then add the test output for Part Two:
 
-### `arb commit`
+```ruby
+def part_1(input) = # ...
 
-- Commits new or modified solutions to Git.
+def part_2(input) = # ...
 
-### `arb progress`
+test = ["test input", 1234, 5678]
 
-- Shows progress (total and by year) based on the number of your solutions committed in Git.
+require "arb"
+Arb.puzzle(*test)
+```
 
-### `arb spec`
+You can add variant solutions too:
 
-- Runs RSpec tests for all solutions.
+```ruby
+def part_1(input) = #...
+
+def part_1_faster(input) = # ...
+
+def part_2(input) = # ...
+
+test = ["test input", 1234, 5678]
+
+require "arb"
+Arb.puzzle(*test)
+```
+
+## Running all solutions
+
+TODO
+
+## Credits for other solutions
+
+For other solutions, thanks to everyone who posted Ruby solutions on [/r/adventofcode](https://www.reddit.com/r/adventofcode) and in these repos:
+
+- <https://github.com/ahorner/advent-of-code>
+- <https://github.com/eregon/adventofcode>
+- <https://github.com/erikw/advent-of-code-solutions>
+- <https://github.com/gchan/advent-of-code-ruby>
+- <https://github.com/ZogStriP/adventofcode>
 
 ## Prior art
 
-- [AoC-rb](https://github.com/Keirua/aoc-cli)—this gem was originally based on it
+- [AoC-rb](https://github.com/Keirua/aoc-cli)
 - [AocRb](https://github.com/pacso/aoc_rb)
 - [aoc-cli](https://github.com/apexatoll/aoc-cli)
 - [aocli](https://github.com/astley92/aocli)

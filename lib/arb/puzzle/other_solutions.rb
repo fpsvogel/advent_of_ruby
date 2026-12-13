@@ -1,29 +1,34 @@
 module Arb
-  module Api
+  module Puzzle
     class OtherSolutions
-      private attr_reader :year, :day, :part, :gem_directory
+      private attr_reader :year, :day, :part
 
       def initialize(year:, day:, part:)
         @year = year
         @day = day
         @part = part
-        @gem_directory = Gem.loaded_specs["advent_of_ruby"].gem_dir
       end
 
-      def other_solutions
+      def path
+        filename = "#{year}_#{day.to_s.rjust(2, "0")}_#{part}.md"
+        return filename if File.exist?(filename)
+
         unless File.exist?(reddit_file_path)
           return no_solutions_for_year_message
         end
 
-        "#{year} Day #{day.to_i} Part #{part}\n\n" \
+        file_contents = "#{year} Day #{day} Part #{part}\n\n" \
           "#{github_solutions}" \
-          "#{reddit_solutions if part.to_i == 2}".rstrip + "\n"
+          "#{reddit_solutions if part == 2}".rstrip + "\n"
+
+        File.write(filename, file_contents)
+        filename
       end
 
       private
 
       def no_solutions_for_year_message
-        "Solutions for #{year} Day #{day.to_i} were not found. Run `gem update " \
+        "Solutions for #{year} Day #{day} were not found. Run `gem update " \
           "advent_of_ruby` and try again. If that doesn't work, and it's been " \
           "more than a few days since the end of this year's Advent of Code, " \
           "open an issue at https://github.com/fpsvogel/advent_of_ruby/issues/new" \
@@ -32,7 +37,7 @@ module Arb
       end
 
       def github_solutions
-        github_directory = File.join(gem_directory, "data", "solutions", "github")
+        github_directory = File.join(__dir__, "..", "..", "..", "data", "solutions", "github")
 
         Dir.children(github_directory)
           .select { |child| File.directory?(File.join(github_directory, child)) }
@@ -63,7 +68,7 @@ module Arb
       end
 
       def reddit_file_path
-        File.join(gem_directory, "data", "solutions", "reddit", "ruby", year.to_s, "#{day.to_s.rjust(2, "0")}.yml")
+        File.join(__dir__, "..", "..", "..", "data", "solutions", "reddit", "ruby", year.to_s, "#{day.to_s.rjust(2, "0")}.yml")
       end
 
       def reddit_solutions

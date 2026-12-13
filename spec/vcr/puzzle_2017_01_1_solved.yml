@@ -1,11 +1,49 @@
 ---
 http_interactions:
 - request:
+    method: get
+    uri: https://adventofcode.com/2017/day/1/input
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Cookie:
+      - session=stubbed_session_cookie
+      User-Agent:
+      - github.com/fpsvogel/advent_of_ruby by fps.vogel@gmail.com
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      date:
+      - Wed, 16 Dec 2026 10:30:24 GMT
+      content-type:
+      - text/plain
+      content-length:
+      - '1006'
+      connection:
+      - keep-alive
+      server:
+      - Apache
+      vary:
+      - Accept-Encoding
+      content-encoding:
+      - gzip
+      strict-transport-security:
+      - max-age=300
+    body:
+      encoding: ASCII-8BIT
+      string: '3893445835429722678558456317563893861752455542588369533636585887178232467588827193173595918648538852463974393264428538856739259399322741844613957229674619566966921656443476317729968764183945899765294481327998956154956571467872487576314549468261122281384513266834769436913544431258253346374641589492728885222652146158261225296144835682556133922436438188211288458692217737145834468534829945993366314375465767468939773939978272968388546791547526366348163672162245585168892858977723516752284597322176349412485116173844733679871253985762643852151748396593275274582481295864991886985988427966155944392352248314629138972358467959614279553511247863869663526823326467571462371663396188951696286916979923587358992127741723727623235238531991996999181976664226274715591531566495345212849683589582225465555847312199122268773923175183128124556249916458878785361322713513153175157855597289482439449732469754748544437553251412476225415932478849961897299721228198262823515159848941742786272262236888514421279147329383465929358896761449135917829473321834267122759371247338155787774952626616791265889922959653887288735233291968146648533754958199821789499914763279869931218136266492627818972334549751282191883558361871277375851259751294611921756927694394977764633932938573132221389861617195291742156362494769521829599476753198422283287735888197584327719697758442462886311961723849326959213928195182293316227334998926839139915138472514686689887874559367524254175582135318545912361877139367538434683933333264146289842238921989275112323681356256979576948644489986951538689949884787173194457523474156229389465725473817651516136514446513436419126533875125645855223921197481833434658264655912731133356464193251635637423222227273192628825165993827511625956856754776849919858414375874943572889154281862749595896438581889424559988914658387293414662361364793844213298677236787998677166743945812899526292132465751582925131262933636228593134861363493849168168765261647652342891576445292462341171477487223253795935253493869317616741963486473
+
+        '
+  recorded_at: Wed, 16 Dec 2026 10:30:24 GMT
+- request:
     method: post
     uri: https://adventofcode.com/2017/day/1/answer
     body:
       encoding: UTF-8
-      string: level=2&answer=1152
+      string: level=1&answer=1177
     headers:
       Cookie:
       - session=stubbed_session_cookie
@@ -19,17 +57,15 @@ http_interactions:
       message: OK
     headers:
       date:
-      - Sun, 10 Nov 2024 03:20:05 GMT
+      - Wed, 16 Dec 2026 10:30:25 GMT
       content-type:
       - text/html
       content-length:
-      - '2161'
+      - '1802'
       connection:
       - keep-alive
       server:
       - Apache
-      server-ip:
-      - 172.31.61.174
       vary:
       - Accept-Encoding
       content-encoding:
@@ -44,8 +80,8 @@ http_interactions:
         <head>
         <meta charset="utf-8"/>
         <title>Day 1 - Advent of Code 2017</title>
-        <link rel="stylesheet" type="text/css" href="/static/style.css?31"/>
-        <link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?1" title="High Contrast"/>
+        <link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+        <link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
         <link rel="shortcut icon" href="/favicon.png"/>
         <script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
         </head><!--
@@ -68,12 +104,12 @@ http_interactions:
         of the puzzles.
 
         The puzzles are most of the work; preparing a new calendar and a new set of
-        puzzles each year takes all of my free time for 4-5 months. A lot of effort
-        went into building this thing - I hope you're enjoying playing it as much as I
+        puzzles takes all of my free time for months every year. A lot of effort went
+        into building this thing - I hope you're enjoying playing it as much as I
         enjoyed making it for you!
 
-        If you'd like to hang out, I'm @ericwastl@hachyderm.io on Mastodon and
-        @ericwastl on Twitter.
+        If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+        on Mastodon.
 
         - Eric Wastl
 
@@ -128,17 +164,14 @@ http_interactions:
 
         -->
         <body>
-        <header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2017/about">[About]</a></li><li><a href="/2017/events">[Events]</a></li><li><a href="https://teespring.com/stores/advent-of-code" target="_blank">[Shop]</a></li><li><a href="/2017/settings">[Settings]</a></li><li><a href="/2017/auth/logout">[Log Out]</a></li></ul></nav><div class="user">Felipe Vogel <span class="star-count">2*</span></div></div><div><h1 class="title-event">&nbsp;<span class="title-event-wrap">{&apos;year&apos;:</span><a href="/2017">2017</a><span class="title-event-wrap">}</span></h1><nav><ul><li><a href="/2017">[Calendar]</a></li><li><a href="/2017/support">[AoC++]</a></li><li><a href="/2017/sponsors">[Sponsors]</a></li><li><a href="/2017/leaderboard">[Leaderboard]</a></li><li><a href="/2017/stats">[Stats]</a></li></ul></nav></div></header>
+        <header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2017/about">[About]</a></li><li><a href="/2017/events">[Events]</a></li><li><a href="/2017/shop">[Shop]</a></li><li><a href="/2017/settings">[Settings]</a></li><li><a href="/2017/auth/logout">[Log Out]</a></li></ul></nav><div class="user">fpsvogel <span class="star-count">1*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;&nbsp;<span class="title-event-wrap">int y=</span><a href="/2017">2017</a><span class="title-event-wrap">;</span></h1><nav><ul><li><a href="/2017">[Calendar]</a></li><li><a href="/2017/support">[AoC++]</a></li><li><a href="/2017/sponsors">[Sponsors]</a></li><li><a href="/2017/leaderboard">[Leaderboards]</a></li><li><a href="/2017/stats">[Stats]</a></li></ul></nav></div></header>
 
         <div id="sidebar">
-        <div id="sponsor"><div class="quiet">Our <a href="/2017/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="http://winton.com/" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Winton</a> - a data science and investment management company</div></div>
+        <div id="sponsor"><div class="quiet">Our <a href="/2017/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2017/sponsors/redirect?url=https%3A%2F%2Fformlabs%2Ecom%2F" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Formlabs</a> - We make powerful, affordable 3D printers for professionals.</div></div>
         </div><!--/sidebar-->
 
         <main>
-        <article><p>That's the right answer!  You are <span class="day-success">one gold star</span> closer to debugging the printer.</p><p>You have completed Day 1! You can <span class="share">[Share<span class="share-content">on
-          <a href="https://twitter.com/intent/tweet?text=I+just+completed+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
-          <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I+just+completed+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
-        ></span>]</span> this victory or <a href="/2017">[Return to Your Advent Calendar]</a>.</p></article>
+        <article><p>That's the right answer!  You are <span class="day-success">one gold star</span> closer to debugging the printer. <a href="/2017/day/1#part2">[Continue to Part Two]</a></p></article>
         </main>
 
         <!-- ga -->
@@ -154,7 +187,7 @@ http_interactions:
         <!-- /ga -->
         </body>
         </html>
-  recorded_at: Sun, 10 Nov 2024 03:20:05 GMT
+  recorded_at: Wed, 16 Dec 2026 10:30:25 GMT
 - request:
     method: get
     uri: https://adventofcode.com/2017/day/1
@@ -172,17 +205,15 @@ http_interactions:
       message: OK
     headers:
       date:
-      - Sun, 10 Nov 2024 03:20:05 GMT
+      - Wed, 16 Dec 2026 10:30:25 GMT
       content-type:
       - text/html
       content-length:
-      - '3825'
+      - '3909'
       connection:
       - keep-alive
       server:
       - Apache
-      server-ip:
-      - 172.31.59.243
       vary:
       - Accept-Encoding
       content-encoding:
@@ -197,8 +228,8 @@ http_interactions:
         <head>
         <meta charset="utf-8"/>
         <title>Day 1 - Advent of Code 2017</title>
-        <link rel="stylesheet" type="text/css" href="/static/style.css?31"/>
-        <link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?1" title="High Contrast"/>
+        <link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+        <link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
         <link rel="shortcut icon" href="/favicon.png"/>
         <script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
         </head><!--
@@ -221,12 +252,12 @@ http_interactions:
         of the puzzles.
 
         The puzzles are most of the work; preparing a new calendar and a new set of
-        puzzles each year takes all of my free time for 4-5 months. A lot of effort
-        went into building this thing - I hope you're enjoying playing it as much as I
+        puzzles takes all of my free time for months every year. A lot of effort went
+        into building this thing - I hope you're enjoying playing it as much as I
         enjoyed making it for you!
 
-        If you'd like to hang out, I'm @ericwastl@hachyderm.io on Mastodon and
-        @ericwastl on Twitter.
+        If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+        on Mastodon.
 
         - Eric Wastl
 
@@ -281,10 +312,10 @@ http_interactions:
 
         -->
         <body>
-        <header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2017/about">[About]</a></li><li><a href="/2017/events">[Events]</a></li><li><a href="https://teespring.com/stores/advent-of-code" target="_blank">[Shop]</a></li><li><a href="/2017/settings">[Settings]</a></li><li><a href="/2017/auth/logout">[Log Out]</a></li></ul></nav><div class="user">Felipe Vogel <span class="star-count">2*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;<span class="title-event-wrap">{year=&gt;</span><a href="/2017">2017</a><span class="title-event-wrap">}</span></h1><nav><ul><li><a href="/2017">[Calendar]</a></li><li><a href="/2017/support">[AoC++]</a></li><li><a href="/2017/sponsors">[Sponsors]</a></li><li><a href="/2017/leaderboard">[Leaderboard]</a></li><li><a href="/2017/stats">[Stats]</a></li></ul></nav></div></header>
+        <header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2017/about">[About]</a></li><li><a href="/2017/events">[Events]</a></li><li><a href="/2017/shop">[Shop]</a></li><li><a href="/2017/settings">[Settings]</a></li><li><a href="/2017/auth/logout">[Log Out]</a></li></ul></nav><div class="user">fpsvogel <span class="star-count">1*</span></div></div><div><h1 class="title-event">&nbsp;<span class="title-event-wrap">{&apos;year&apos;:</span><a href="/2017">2017</a><span class="title-event-wrap">}</span></h1><nav><ul><li><a href="/2017">[Calendar]</a></li><li><a href="/2017/support">[AoC++]</a></li><li><a href="/2017/sponsors">[Sponsors]</a></li><li><a href="/2017/leaderboard">[Leaderboards]</a></li><li><a href="/2017/stats">[Stats]</a></li></ul></nav></div></header>
 
         <div id="sidebar">
-        <div id="sponsor"><div class="quiet">Our <a href="/2017/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="https://formlabs.com/" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Formlabs</a> - We make powerful, affordable 3D printers for professionals.</div></div>
+        <div id="sponsor"><div class="quiet">Our <a href="/2017/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2017/sponsors/redirect?url=http%3A%2F%2Fwinton%2Ecom%2F" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Winton</a> - a data science and investment management company</div></div>
         </div><!--/sidebar-->
 
         <main>
@@ -303,7 +334,8 @@ http_interactions:
         </ul>
         <p><em>What is the solution</em> to your captcha?</p>
         </article>
-        <p>Your puzzle answer was <code>1182</code>.</p><article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>You notice a progress bar that jumps to 50% completion. Apparently, the door isn't yet satisfied, but it did emit a <em class="star">star</em> as encouragement. The instructions change:</p>
+        <p>Your puzzle answer was <code>1177</code>.</p><p class="day-success">The first half of this puzzle is complete! It provides one gold star: *</p>
+        <article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>You notice a progress bar that jumps to 50% completion. Apparently, the door isn't yet satisfied, but it did emit a <em class="star">star</em> as encouragement. The instructions change:</p>
         <p>Now, instead of considering the <em>next</em> digit, it wants you to consider the digit <em>halfway around</em> the circular list.  That is, if your list contains <code>10</code> items, only include a digit in your sum if the digit <code>10/2 = 5</code> steps forward matches it. Fortunately, your list has an even number of elements.</p>
         <p>For example:</p>
         <ul>
@@ -315,12 +347,12 @@ http_interactions:
         </ul>
         <p><em>What is the solution</em> to your new captcha?</p>
         </article>
-        <p>Your puzzle answer was <code>1152</code>.</p><p class="day-success">Both parts of this puzzle are complete! They provide two gold stars: **</p>
-        <p>At this point, you should <a href="/2017">return to your Advent calendar</a> and try another puzzle.</p>
-        <p>If you still want to see it, you can <a href="1/input" target="_blank">get your puzzle input</a>.</p>
+        <form method="post" action="1/answer"><input type="hidden" name="level" value="2"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+        <p>Although it hasn't changed, you can still <a href="1/input" target="_blank">get your puzzle input</a>.</p>
         <p>You can also <span class="share">[Share<span class="share-content">on
-          <a href="https://twitter.com/intent/tweet?text=I%27ve+completed+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
-          <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+          <a href="https://bsky.app/intent/compose?text=I%27ve+completed+Part+One+of+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1" target="_blank">Bluesky</a>
+          <a href="https://twitter.com/intent/tweet?text=I%27ve+completed+Part+One+of+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+          <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+Part+One+of+%22Inverse+Captcha%22+%2D+Day+1+%2D+Advent+of+Code+2017+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2017%2Fday%2F1';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
         ></span>]</span> this puzzle.</p>
         </main>
 
@@ -337,5 +369,5 @@ http_interactions:
         <!-- /ga -->
         </body>
         </html>
-  recorded_at: Sun, 10 Nov 2024 03:20:05 GMT
-recorded_with: VCR 6.3.1
+  recorded_at: Wed, 16 Dec 2026 10:30:25 GMT
+recorded_with: VCR 6.4.1

@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby --enable-yjit
 
-require "thor"
-require_relative "../lib/download_solutions/download_solutions"
+require "thor" # TODO hand-roll; example: download_solutions 2026 ruby
+require_relative "../dev/arb/download_solutions/download_solutions"
 
 # AoC solutions downloader CLI application
 class DownloadSolutionsApp < Thor

@@ -1,0 +1,52 @@
+module Arb
+  module Puzzle
+    class Test
+      private attr_reader :year, :day, :solutions_1, :solutions_2, :test_input, :test_output_1, :test_output_2, :on_any_fail, :on_each_pass
+
+      def initialize(year:, day:, solutions_1:, solutions_2:, test_input:, test_output_1:, test_output_2:, on_any_fail:, on_each_pass:)
+        @year = year
+        @day = day
+        @solutions_1 = solutions_1
+        @solutions_2 = solutions_2
+        @test_input = test_input
+        @test_output_1 = test_output_1
+        @test_output_2 = test_output_2
+        @on_any_fail = on_any_fail
+        @on_each_pass = on_each_pass
+      end
+
+      def test
+        [solutions_1, solutions_2].each_with_index do |solutions, i|
+          next if solutions.empty?
+          part = i + 1
+          test_output = i.zero? ? test_output_1 : test_output_2
+          if test_input.nil?
+            on_any_fail.call(part:, result: nil)
+            break
+          end
+          if test_output.nil?
+            puts PASTEL.red("Oops, you forgot to add test output for Part #{i.zero? ? "One" : "Two"}!")
+            break
+          end
+          failures = solutions
+            .map { [it, it.call(test_input)] }
+            .select { |solution, result| result != test_output }
+
+          first_failure_result = nil
+          failures.each do |solution, result|
+            message = "Failed #{year}##{day}.#{part}"
+            message += ": #{solution.name}" if solutions.count > 1 && solution.name.length > 6
+            puts "#{message}. Expected #{test_output.inspect}, got #{result.inspect}."
+            first_failure_result = result
+          end
+          if failures.any?
+            on_any_fail.call(part:, result: first_failure_result)
+            break
+          end
+
+          on_each_pass.call(part:, solutions:)
+        end
+      end
+    end
+  end
+end
