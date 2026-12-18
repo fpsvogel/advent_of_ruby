@@ -1,6 +1,8 @@
 require "bundler/setup"
 require "vcr"
 
+RSpec::Matchers.define_negated_matcher :not_output, :output
+
 RSpec::Matchers.define :include_ignoring_colors_and_spacing do |expected|
   match do |actual|
     ignore_colors_and_spacing(actual).include?(ignore_colors_and_spacing(expected))

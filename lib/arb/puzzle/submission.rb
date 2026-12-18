@@ -30,7 +30,7 @@ module Arb
             if part == 1
               instructions_path = Instructions.new(year:, day:).overwrite
               puts "Downloaded instructions for Part Two."
-              `#{ENV["EDITOR_COMMAND"]} #{instructions_path}`
+              Arb.open_in_editor instructions_path
             end
           elsif response.include?("<title>500 Internal Server Error</title>")
             puts "500 error. Delete your .env and try again."

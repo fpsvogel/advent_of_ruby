@@ -14,7 +14,7 @@ module Arb
 
     if solutions_1.empty?
       Puzzle::Input.new(year:, day:).path # download input but don't open it
-      `#{ENV["EDITOR_COMMAND"]} #{Puzzle::Instructions.new(year:, day:).path}`
+      Arb.open_in_editor Puzzle::Instructions.new(year:, day:).path
       puts "Now add #{File.basename(solution_file_path)}#part_1."
     end
 
@@ -23,14 +23,16 @@ module Arb
       when nil, :todo
         if part == 1
           Puzzle::Input.new(year:, day:).path # download input but don't open it
-          `#{ENV["EDITOR_COMMAND"]} #{Puzzle::Instructions.new(year:, day:).path}`
+          Arb.open_in_editor Puzzle::Instructions.new(year:, day:).path
         end
       when :help, :solutions
-        `#{ENV["EDITOR_COMMAND"]} #{Puzzle::OtherSolutions.new(year:, day:, part: 1).path}`
-        `#{ENV["EDITOR_COMMAND"]} #{Puzzle::OtherSolutions.new(year:, day:, part: 2).path}`
+        Arb.open_in_editor Puzzle::OtherSolutions.new(year:, day:, part: 1).path
+        Arb.open_in_editor Puzzle::OtherSolutions.new(year:, day:, part: 2).path
       end
     end
     on_each_pass = lambda do |part:, solutions:|
+      return if ENV["TEST"]
+
       instructions = Puzzle::Instructions.new(year:, day:).contents
       correct_answer = instructions.scan(/Your puzzle answer was `([^`]+)`./).flatten[part - 1]
       input = Puzzle::Input.new(year:, day:).contents

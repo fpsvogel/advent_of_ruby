@@ -1,4 +1,38 @@
 #!/usr/bin/env ruby --enable-yjit
 
-# TODO run all (or year's) solutions against tests (and real input unless `tests`)
-# example: arb tests 2018
+# Runs all (or one year's) solutions against tests and real input, or optionally
+# only against tests.
+#
+# Examples:
+#   arb           # tests and real input of all years
+#   arb 2018      # tests and real input of 2018
+#   arb test      # tests of all years
+#   arb test 2018 # tests of 2018
+
+require "date"
+
+ENV["MINIMAL_OUTPUT"] = true
+
+def run_year(year)
+  Dir.glob("#{year}_*.rb") do |filename|
+    next unless filename.match?(/\A\d\d\d\d_\d\d\.rb\z/)
+    load filename
+  end
+end
+
+test_arg_index = ARGV.index { it.start_with?("test") }
+if test_arg_index
+  ENV["TEST"] = true
+  ARGV.delete_at(test_arg_index)
+end
+
+year = ARGV.first
+if year
+  run_year(year)
+  puts "Ran tests#{" and real input" unless ENV["TEST"]} for #{year}."
+else
+  2015.upto(Date.today.year) do |year|
+    run_year(year)
+  end
+  puts "Ran tests#{" and real input" unless ENV["TEST"]} for all years."
+end

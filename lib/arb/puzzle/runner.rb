@@ -25,26 +25,24 @@ module Arb
 
           part_name = "#{year}##{day.to_s.rjust(2, "0")}.#{part}#{solution_suffix_note}"
 
-          if answer
-            puts "Result for #{part_name}:"
+          puts "Result for #{part_name}:" # unless ENV["MINIMAL_OUTPUT"]
 
-            if correct_answer
-              if answer.to_s == correct_answer
-                puts PASTEL.green.bold("✅ #{answer}")
-              else
-                puts PASTEL.red.bold("❌ #{answer} -- should be #{correct_answer}")
-              end
+          if correct_answer
+            if answer.to_s == correct_answer
+              puts PASTEL.green.bold("✅ #{answer}") # unless ENV["MINIMAL_OUTPUT"]
+            elsif ENV["MINIMAL_OUTPUT"]
+              puts PASTEL.red.bold("#{year}_#{day.to_s.rjust(2, "0")}.rb ❌ #{answer} -- should be #{correct_answer}")
             else
-              puts PASTEL.bright_white.bold(answer)
-            end
-
-            if solutions.count > 1
-              puts "(obtained in #{PASTEL.cyan("%.6f" % run_time)} seconds)"
-            else
-              puts "(obtained in #{"%.6f" % run_time} seconds)"
+              puts PASTEL.red.bold("❌ #{answer} -- should be #{correct_answer}")
             end
           else
-            puts "❌ No result for #{part_name}"
+            puts PASTEL.bright_white.bold(answer)
+          end
+
+          if solutions.count > 1
+            puts "(obtained in #{PASTEL.cyan("%.6f" % run_time)} seconds)" # unless ENV["MINIMAL_OUTPUT"]
+          else
+            puts "(obtained in #{"%.6f" % run_time} seconds)" # unless ENV["MINIMAL_OUTPUT"]
           end
 
           answers << answer

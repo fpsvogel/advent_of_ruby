@@ -36,10 +36,6 @@ describe Arb do
       end
     end
 
-    def expect_file_will_be_opened_in_editor(path)
-      expect_any_instance_of(Kernel).to receive(:`).with("code #{path}")
-    end
-
     context "when no other files exist" do
       it "asks initial config questions and creates instructions and input files, then runs the puzzle" do
         in_empty_spec_dir do
@@ -63,7 +59,7 @@ describe Arb do
     context "when there are no solution methods", vcr: "puzzle_2017_01_input_and_instructions" do
       it "downloads the input and instructions and opens the instructions" do
         in_spec_dir do
-          expect_file_will_be_opened_in_editor("2017_01.md")
+          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
           File.write("2017_01.rb", completely_empty)
 
           load("2017_01.rb")
@@ -77,7 +73,7 @@ describe Arb do
     context "when the result is nil or :todo", vcr: "puzzle_2017_01_input_and_instructions" do
       it "downloads the input and instructions and opens the instructions" do
         in_spec_dir do
-          expect_file_will_be_opened_in_editor("2017_01.md")
+          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
           File.write("2017_01.rb", part_1_empty)
 
           load("2017_01.rb")
@@ -91,15 +87,13 @@ describe Arb do
     context "when the result is :solutions" do
       it "creates and shows solutions files" do
         in_spec_dir do
-          expect_file_will_be_opened_in_editor("2017_01_1.md")
-          expect_file_will_be_opened_in_editor("2017_01_2.md")
+          expect(Arb).to receive(:open_in_editor).with("2017_01_1.md")
+          expect(Arb).to receive(:open_in_editor).with("2017_01_2.md")
           File.write("2017_01.rb", part_1_view_solutions)
 
           expect {
             load("2017_01.rb")
-          }.to output(
-            match("Failed 2017#1.1. Expected 16, got :solutions.")
-          ).to_stdout
+          }.to output(match("Failed 2017#1.1. Expected 16, got :solutions.")).to_stdout
 
           expect(File).to exist("2017_01_1.md")
           expect(File).to exist("2017_01_2.md")
@@ -121,7 +115,7 @@ describe Arb do
           ]
 
           expect($stdin).to receive(:gets).once.and_return("\n") # default "Y" to submit
-          expect_file_will_be_opened_in_editor("2017_01.md")
+          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
 
           expect {
             load("2017_01.rb")
@@ -129,6 +123,23 @@ describe Arb do
 
           expect(File.read("2017_01.md")).to include("## --- Part Two ---")
         end
+      end
+    end
+
+    context "with the ARB_TEST env var" do
+      it "runs tests only" do
+        ENV["TEST"] = "true"
+
+        in_spec_dir do
+          File.write("2017_01.rb", part_1_solved)
+          File.write("2017_01.md", "## Day 1\n\nSome instructions.\n")
+
+          expect {
+            load("2017_01.rb")
+          }.to not_output(match("Result for 2017#01.1")).to_stdout
+        end
+
+        ENV.delete("TEST")
       end
     end
 

@@ -13,4 +13,8 @@ module Arb
     else
       Pastel.new
     end
+
+  def self.open_in_editor(path)
+    `#{ENV["EDITOR_COMMAND"]} #{path}`
+  end
 end

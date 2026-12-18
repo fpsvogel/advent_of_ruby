@@ -86,7 +86,14 @@ Arb.puzzle(*test)
 
 ## Running all solutions
 
-TODO
+Use the `arb` command to run all solutions of a year, or of all years, optionally running only tests and not real input.
+
+```
+$ arb           # tests and real input of all years
+$ arb 2018      # tests and real input of 2018
+$ arb test      # tests of all years
+$ arb test 2018 # tests of 2018
+```
 
 ## Credits for other solutions
 
