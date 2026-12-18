@@ -14,7 +14,7 @@ module Arb
       private
 
       def get(path:)
-        filename = "#{year}_#{day.to_s.rjust(2, "0")}.txt"
+        filename = "#{year}/#{day.to_s.rjust(2, "0")}.txt"
         if File.exist?(filename)
           path ? filename : File.read(filename)
         end

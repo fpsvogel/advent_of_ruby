@@ -41,10 +41,11 @@ describe Arb do
         in_empty_spec_dir do
           expect($stdin).to receive(:gets).once.and_return("\n") # accept default editor
           expect($stdin).to receive(:gets).once.and_return("stubbed_session_cookie\n")
-          File.write("2017_01.rb", part_1_incorrect)
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_incorrect)
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(
             match("What's the shell command to start your editor?")
             .and(match("What's your Advent of Code session cookie?"))
@@ -59,13 +60,14 @@ describe Arb do
     context "when there are no solution methods", vcr: "puzzle_2017_01_input_and_instructions" do
       it "downloads the input and instructions and opens the instructions" do
         in_spec_dir do
-          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
-          File.write("2017_01.rb", completely_empty)
+          expect(Arb).to receive(:open_in_editor).with("2017/01.md")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", completely_empty)
 
-          load("2017_01.rb")
+          load "2017/01.rb"
 
-          expect(File).to exist("2017_01.md")
-          expect(File).to exist("2017_01.txt")
+          expect(File).to exist("2017/01.md")
+          expect(File).to exist("2017/01.txt")
         end
       end
     end
@@ -73,13 +75,14 @@ describe Arb do
     context "when the result is nil or :todo", vcr: "puzzle_2017_01_input_and_instructions" do
       it "downloads the input and instructions and opens the instructions" do
         in_spec_dir do
-          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
-          File.write("2017_01.rb", part_1_empty)
+          expect(Arb).to receive(:open_in_editor).with("2017/01.md")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_empty)
 
-          load("2017_01.rb")
+          load "2017/01.rb"
 
-          expect(File).to exist("2017_01.md")
-          expect(File).to exist("2017_01.txt")
+          expect(File).to exist("2017/01.md")
+          expect(File).to exist("2017/01.txt")
         end
       end
     end
@@ -87,16 +90,17 @@ describe Arb do
     context "when the result is :solutions" do
       it "creates and shows solutions files" do
         in_spec_dir do
-          expect(Arb).to receive(:open_in_editor).with("2017_01_1.md")
-          expect(Arb).to receive(:open_in_editor).with("2017_01_2.md")
-          File.write("2017_01.rb", part_1_view_solutions)
+          expect(Arb).to receive(:open_in_editor).with("2017/01_1.md")
+          expect(Arb).to receive(:open_in_editor).with("2017/01_2.md")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_view_solutions)
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match("Failed 2017#1.1. Expected 16, got :solutions.")).to_stdout
 
-          expect(File).to exist("2017_01_1.md")
-          expect(File).to exist("2017_01_2.md")
+          expect(File).to exist("2017/01_1.md")
+          expect(File).to exist("2017/01_2.md")
         end
       end
     end
@@ -104,8 +108,9 @@ describe Arb do
     context "when Part 1 has been solved" do
       it "runs Part 1, prompts to submit it, and opens updated instructions", vcr: "puzzle_2017_01_1_solved" do
         in_spec_dir do
-          File.write("2017_01.rb", part_1_solved)
-          File.write("2017_01.md", "## Day 1\n\nSome instructions.\n")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_solved)
+          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n")
 
           outputs = [
             "Result for 2017#01.1:\n1177",
@@ -115,13 +120,13 @@ describe Arb do
           ]
 
           expect($stdin).to receive(:gets).once.and_return("\n") # default "Y" to submit
-          expect(Arb).to receive(:open_in_editor).with("2017_01.md")
+          expect(Arb).to receive(:open_in_editor).with("2017/01.md")
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
 
-          expect(File.read("2017_01.md")).to include("## --- Part Two ---")
+          expect(File.read("2017/01.md")).to include("## --- Part Two ---")
         end
       end
     end
@@ -131,11 +136,12 @@ describe Arb do
         ENV["TEST"] = "true"
 
         in_spec_dir do
-          File.write("2017_01.rb", part_1_solved)
-          File.write("2017_01.md", "## Day 1\n\nSome instructions.\n")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_solved)
+          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n")
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to not_output(match("Result for 2017#01.1")).to_stdout
         end
 
@@ -146,8 +152,9 @@ describe Arb do
     context "when Part 2 has been solved" do
       it "runs Part 2 and prompts to submit it", vcr: "puzzle_2017_01_2_solved" do
         in_spec_dir do
-          File.write("2017_01.rb", part_2_solved)
-          File.write("2017_01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_2_solved)
+          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n")
 
           outputs = [
             "Result for 2017#01.2:\n1060",
@@ -158,7 +165,7 @@ describe Arb do
           expect($stdin).to receive(:gets).once.and_return("\n") # default "Y" to submit
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
         end
       end
@@ -167,11 +174,12 @@ describe Arb do
     context "when Part 2 has been solved but the user hasn't added the Part 2 test output" do
       it "shows an error message", vcr: "puzzle_2017_01_2_solved" do
         in_spec_dir do
-          File.write("2017_01.rb", part_2_solved_missing_test_output)
-          File.write("2017_01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n")
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_2_solved_missing_test_output)
+          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n")
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match("Oops, you forgot to add test output for Part Two!")).to_stdout
         end
       end
@@ -180,9 +188,10 @@ describe Arb do
     context "when both parts have been solved" do
       it "runs both parts", vcr: "puzzle_2017_01_2_solved" do
         in_spec_dir do
-          File.write("2017_01.rb", part_2_solved)
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_2_solved)
           File.write(
-            "2017_01.md",
+            "2017/01.md",
             <<~END
               ## Day 1
 
@@ -211,7 +220,7 @@ describe Arb do
           ]
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
         end
       end
@@ -220,9 +229,10 @@ describe Arb do
     context "with a variant solution" do
       it "runs the variant(s) alongside the main solution", vcr: "puzzle_2017_01_2_solved" do
         in_spec_dir do
-          File.write("2017_01.rb", part_1_variant)
+          Dir.mkdir("2017")
+          File.write("2017/01.rb", part_1_variant)
           File.write(
-            "2017_01.md",
+            "2017/01.md",
             <<~END
               ## Day 1
 
@@ -255,7 +265,7 @@ describe Arb do
           ]
 
           expect {
-            load("2017_01.rb")
+            load "2017/01.rb"
           }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
         end
       end

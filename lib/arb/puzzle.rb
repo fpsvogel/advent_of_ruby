@@ -3,7 +3,9 @@ module Arb
     Arb::Dotenv.load
 
     solution_file_path = caller_locations(1, 1)[0].path
-    year, day = File.basename(solution_file_path)[0..6].split("_").map(&:to_i)
+    day = File.basename(solution_file_path).delete_suffix(".rb").to_i
+    sep_index = solution_file_path.rindex("/")
+    year = solution_file_path[sep_index - 4..sep_index - 1].to_i
 
     solutions = Object.private_instance_methods(false)
       .select { it.start_with?("part_") }

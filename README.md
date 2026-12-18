@@ -18,10 +18,9 @@ gem install advent_of_ruby
 
 ## Usage
 
-To work on a puzzle, create a file named for its year and day, in the format "YYYY_DD.rb", and call `Arb.puzzle` in it:
+To work on a puzzle, create file named for its day inside a directory named for its year, e.g. `2026/01.rb`. Then call `Arb.puzzle` in it:
 
 ```ruby
-# 2026_01.rb
 require "arb"
 Arb.puzzle
 ```

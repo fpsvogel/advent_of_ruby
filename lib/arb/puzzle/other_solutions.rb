@@ -10,7 +10,7 @@ module Arb
       end
 
       def path
-        filename = "#{year}_#{day.to_s.rjust(2, "0")}_#{part}.md"
+        filename = "#{year}/#{day.to_s.rjust(2, "0")}_#{part}.md"
         return filename if File.exist?(filename)
 
         unless File.exist?(reddit_file_path)

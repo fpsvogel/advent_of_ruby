@@ -14,7 +14,7 @@ require "date"
 ENV["MINIMAL_OUTPUT"] = true
 
 def run_year(year)
-  Dir.glob("#{year}_*.rb") do |filename|
+  Dir.glob("#{year}/*.rb") do |filename|
     next unless filename.match?(/\A\d\d\d\d_\d\d\.rb\z/)
     load filename
   end

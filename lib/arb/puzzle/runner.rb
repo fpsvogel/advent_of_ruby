@@ -31,7 +31,7 @@ module Arb
             if answer.to_s == correct_answer
               puts PASTEL.green.bold("✅ #{answer}") # unless ENV["MINIMAL_OUTPUT"]
             elsif ENV["MINIMAL_OUTPUT"]
-              puts PASTEL.red.bold("#{year}_#{day.to_s.rjust(2, "0")}.rb ❌ #{answer} -- should be #{correct_answer}")
+              puts PASTEL.red.bold("#{year}/#{day.to_s.rjust(2, "0")}.rb ❌ #{answer} -- should be #{correct_answer}")
             else
               puts PASTEL.red.bold("❌ #{answer} -- should be #{correct_answer}")
             end

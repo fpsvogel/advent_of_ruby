@@ -15,7 +15,7 @@ module Arb
       private
 
       def get(path:, overwrite:)
-        filename = "#{year}_#{day.to_s.rjust(2, "0")}.md"
+        filename = "#{year}/#{day.to_s.rjust(2, "0")}.md"
         if File.exist?(filename) && !overwrite
           return path ? filename : File.read(filename)
         end
