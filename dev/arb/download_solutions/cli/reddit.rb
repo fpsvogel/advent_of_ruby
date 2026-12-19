@@ -24,8 +24,7 @@ module Arb
             path = File.join("data", "solutions", "reddit", languages.join("-"), current_year.to_s, "#{current_day.to_s.rjust(2, "0")}.yml")
 
             if File.exist?(path) && !force
-              puts PASTEL.yellow("Skipping #{PASTEL.yellow.bold("#{current_year}##{current_day.to_s.rjust(2, "0")}")} as it already exists.")
-              puts
+              puts PASTEL.yellow("Skipping #{PASTEL.yellow.bold("#{current_year}##{current_day.to_s.rjust(2, "0")}")} as it already exists.\n")
               next
             end
 
@@ -37,8 +36,7 @@ module Arb
 
             File.write(path, comments.to_yaml(line_width: -1))
 
-            puts "Saved #{PASTEL.blue("#{current_year}##{current_day.to_s.rjust(2, "0")}")} to #{path}"
-            puts
+            puts "Saved #{PASTEL.blue("#{current_year}##{current_day.to_s.rjust(2, "0")}")} to #{path}\n"
           end
         end
       rescue InputError => e

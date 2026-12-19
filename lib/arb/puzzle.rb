@@ -48,6 +48,12 @@ module Arb
       Puzzle::Submission.new(year:, day:, part:, answer: answers.first).submit
     end
 
-    Puzzle::Test.new(year:, day:, solutions_1:, solutions_2:, test_input:, test_output_1:, test_output_2:, on_any_fail:, on_each_pass:).test
+    tries = 0
+    begin
+      Puzzle::Test.new(year:, day:, solutions_1:, solutions_2:, test_input:, test_output_1:, test_output_2:, on_any_fail:, on_each_pass:).test
+    rescue Puzzle::Submission::OutOfDateInstructionsError
+      tries += 1
+      retry unless tries > 1
+    end
   end
 end

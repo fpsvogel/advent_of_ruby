@@ -1,6 +1,8 @@
 module Arb
   module Puzzle
     class Submission
+      OutOfDateInstructionsError = Class.new(StandardError)
+
       private attr_reader :year, :day, :part, :answer
 
       def initialize(year:, day:, part:, answer:)
@@ -32,6 +34,10 @@ module Arb
               puts "Downloaded instructions for Part Two."
               Arb.open_in_editor instructions_path
             end
+          elsif short_message.start_with?("You don't seem to be solving the right level.")
+            Instructions.new(year:, day:).overwrite
+            puts "The instructions file was out of date. Re-downloaded.\n"
+            raise OutOfDateInstructionsError
           elsif response.include?("<title>500 Internal Server Error</title>")
             puts "500 error. Delete your .env and try again."
           else

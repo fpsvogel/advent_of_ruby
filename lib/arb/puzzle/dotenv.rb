@@ -30,10 +30,8 @@ module Arb
 
       new_dotenv = existing_dotenv.dup
 
-      puts "🎄 Welcome to Advent of Code in Ruby! 🎄"
-      puts
-      puts "Let's start with some configuration."
-      puts
+      puts "🎄 Welcome to Advent of Code in Ruby! 🎄\n"
+      puts "Let's start with some configuration.\n"
 
       unless existing_dotenv.has_key?("EDITOR_COMMAND")
         puts "What's the shell command to start your editor? (default: #{DEFAULT_EDITOR_COMMAND})"
@@ -43,8 +41,7 @@ module Arb
         new_dotenv["EDITOR_COMMAND"] = editor_command
       end
 
-      puts
-      puts
+      puts("\n")
 
       unless existing_dotenv.has_key?("AOC_COOKIE")
         new_dotenv["AOC_COOKIE"] = input_aoc_cookie
@@ -65,8 +62,7 @@ module Arb
 
         aoc_cookie = $stdin.gets.strip
 
-        puts
-        puts
+        puts("\n")
 
         break unless aoc_cookie.strip.empty?
       end

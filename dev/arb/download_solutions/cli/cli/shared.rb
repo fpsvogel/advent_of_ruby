@@ -7,8 +7,7 @@ module Arb
         day_description = day.nil? ? "" : "##{day.to_s.rjust(2, "0")}"
         time_description = PASTEL.blue("#{year_description}#{day_description}")
 
-        puts "#{force_description}Downloading #{source} solutions from #{time_description} #{detail}..."
-        puts
+        puts "#{force_description}Downloading #{source} solutions from #{time_description} #{detail}...\n"
       end
 
       private_class_method def self.years_and_max_days(year: nil)
