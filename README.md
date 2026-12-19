@@ -68,6 +68,12 @@ require "arb"
 Arb.puzzle(*test)
 ```
 
+If the test input for Part Two is different than for Part One, make it an array:
+
+```ruby
+test = [["test input 1", "test input 2"], 1234, 5678]
+```
+
 You can add variant solutions too:
 
 ```ruby

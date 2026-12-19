@@ -20,7 +20,7 @@ module Arb
           next if solutions.empty?
           part = i + 1
           test_output = i.zero? ? test_output_1 : test_output_2
-          if test_input.nil?
+          if test_input.nil? || test_input.empty?
             on_any_fail.call(part:, result: nil)
             break
           end
@@ -28,8 +28,10 @@ module Arb
             puts PASTEL.red("Oops, you forgot to add test output for Part #{i.zero? ? "One" : "Two"}!")
             break
           end
+          test_input_array = Array(test_input)
+          test_input_for_part = test_input_array[i] || test_input_array.first
           failures = solutions
-            .map { [it, it.call(test_input)] }
+            .map { [it, it.call(test_input_for_part)] }
             .select { |solution, result| result != test_output }
 
           first_failure_result = nil
