@@ -89,6 +89,15 @@ require "arb"
 Arb.puzzle(*test)
 ```
 
+If a variant solution doesn't work with the test input, return `:skip` only when running the test:
+
+```ruby
+def part_1_faster(input)
+  return :skip if Arb.test?
+  # ...
+end
+```
+
 ## Running all solutions
 
 Use the `arb` command to run all solutions of a year, or of all years, optionally running only tests and not real input.

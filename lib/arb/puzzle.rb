@@ -20,14 +20,14 @@ module Arb
       puts "Now add #{File.basename(solution_file_path)}#part_1."
     end
 
-    on_any_fail = lambda do |part:, result:|
-      case result
-      when nil, :todo
-        if part == 1
+    on_any_fail = lambda do |part:, results:|
+      if results.include?(nil) || results.include?(:todo)
+        if part == 1 && test_output_1.nil?
           Puzzle::Input.new(year:, day:).path # download input but don't open it
           Arb.open_in_editor Puzzle::Instructions.new(year:, day:).path
         end
-      when :help, :solutions
+      end
+      if results.include?(:help) || results.include?(:solutions)
         Arb.open_in_editor Puzzle::OtherSolutions.new(year:, day:, part: 1).path
         Arb.open_in_editor Puzzle::OtherSolutions.new(year:, day:, part: 2).path
       end

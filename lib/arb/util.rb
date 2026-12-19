@@ -17,4 +17,8 @@ module Arb
   def self.open_in_editor(path)
     `#{ENV["EDITOR_COMMAND"]} #{path}`
   end
+
+  def self.test?
+    caller.none? { |line| line.include?("runner.rb") }
+  end
 end

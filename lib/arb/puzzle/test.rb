@@ -31,18 +31,19 @@ module Arb
           test_input_array = Array(test_input)
           test_input_for_part = test_input_array[i] || test_input_array.first
           failures = solutions
+            .sort_by(&:name)
             .map { [it, it.call(test_input_for_part)] }
             .select { |solution, result| result != test_output }
 
-          first_failure_result = nil
-          failures.each do |solution, result|
+          failed_results = failures.map do |solution, result|
+            next result if result == :skip
             message = "Failed #{year}##{day}.#{part}"
             message += ": #{solution.name}" if solutions.count > 1 && solution.name.length > 6
             puts "#{message}. Expected #{test_output.inspect}, got #{result.inspect}."
-            first_failure_result = result
+            result
           end
-          if failures.any?
-            on_any_fail.call(part:, result: first_failure_result)
+          if failed_results.reject { it == :skip }.any?
+            on_any_fail.call(part:, results: failed_results)
             break
           end
 
