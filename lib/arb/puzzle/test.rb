@@ -21,11 +21,11 @@ module Arb
           part = i + 1
           test_output = i.zero? ? test_output_1 : test_output_2
           if test_input.nil? || test_input.empty?
-            on_any_fail.call(part:, result: nil)
+            on_any_fail.call(part:, results: [])
             break
           end
           if test_output.nil?
-            puts PASTEL.red("Oops, you forgot to add test output for Part #{i.zero? ? "One" : "Two"}!")
+            puts PASTEL.red.bold("Oops, you forgot to add test output for Part #{i.zero? ? "One" : "Two"}!")
             break
           end
           test_input_array = Array(test_input)
@@ -39,7 +39,8 @@ module Arb
             next result if result == :skip
             message = "Failed #{year}##{day}.#{part}"
             message += ": #{solution.name}" if solutions.count > 1 && solution.name.length > 6
-            puts "#{message}. Expected #{test_output.inspect}, got #{result.inspect}."
+            message = PASTEL.red.bold("#{message}.")
+            puts "#{message} Expected #{test_output.inspect}, got #{result.inspect}."
             result
           end
           if failed_results.reject { it == :skip }.any?

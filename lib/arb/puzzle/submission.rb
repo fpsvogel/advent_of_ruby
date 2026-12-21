@@ -39,9 +39,9 @@ module Arb
             puts "The instructions file was out of date. Re-downloaded.\n"
             raise OutOfDateInstructionsError
           elsif response.include?("<title>500 Internal Server Error</title>")
-            puts "500 error. Delete your .env and try again."
+            puts PASTEL.red.bold("500 error. Delete your .env and try again.")
           else
-            puts "❌ #{short_message}"
+            puts PASTEL.red.bold(short_message)
           end
         end
       end

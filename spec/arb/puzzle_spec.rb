@@ -44,12 +44,16 @@ describe Arb do
           Dir.mkdir("2017")
           File.write("2017/01.rb", part_1_incorrect)
 
+          outputs = [
+            "What's the shell command to start your editor?",
+            "What's your Advent of Code session cookie?",
+            "Failed 2017#1.1. Expected 16, got 999."
+          ]
+
           expect {
             load "2017/01.rb"
           }.to output(
-            match("What's the shell command to start your editor?")
-            .and(match("What's your Advent of Code session cookie?"))
-            .and(match("Failed 2017#1.1. Expected 16, got 999."))
+            match_all(:include_ignoring_colors_and_spacing, outputs)
           ).to_stdout
 
           expect(File.read(".env")).to eq dotenv
@@ -97,7 +101,9 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to output(match("Failed 2017#1.1. Expected 16, got :solutions.")).to_stdout
+          }.to output(
+            include_ignoring_colors_and_spacing("Failed 2017#1.1. Expected 16, got :solutions.")
+          ).to_stdout
 
           expect(File).to exist("2017/01_1.md")
           expect(File).to exist("2017/01_2.md")
@@ -124,7 +130,9 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
+          }.to output(
+            match_all(:include_ignoring_colors_and_spacing, outputs)
+          ).to_stdout
 
           expect(File.read("2017/01.md")).to include("## --- Part Two ---")
         end
@@ -142,7 +150,9 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to not_output(match("Result for 2017#01.1")).to_stdout
+          }.to not_output(
+            include("Result for 2017#01.1")
+          ).to_stdout
         end
 
         ENV.delete("TEST")
@@ -166,7 +176,9 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
+          }.to output(
+            match_all(:include_ignoring_colors_and_spacing, outputs)
+          ).to_stdout
         end
       end
     end
@@ -180,7 +192,9 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to output(match("Oops, you forgot to add test output for Part Two!")).to_stdout
+          }.to output(
+            include("Oops, you forgot to add test output for Part Two!")
+          ).to_stdout
         end
       end
     end
@@ -210,18 +224,19 @@ describe Arb do
           outputs = [
             <<~END,
               Result for 2017#01.1:
-              ✅ 1177
+              1177
             END
-            <<~END,
+            <<~END
               Result for 2017#01.2:
-              ✅ 1060
+              1060
             END
-            "You've already submitted the answers to both parts."
           ]
 
           expect {
             load "2017/01.rb"
-          }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
+          }.to output(
+            match_all(:include_ignoring_colors_and_spacing, outputs)
+          ).to_stdout
         end
       end
     end
@@ -251,22 +266,23 @@ describe Arb do
           outputs = [
             <<~END,
               Result for 2017#01.1:
-              ✅ 1177
+              1177
             END
             <<~END,
               Result for 2017#01.1 `golf`:
-              ✅ 1177
+              1177
             END
-            <<~END,
+            <<~END
               Result for 2017#01.2:
-              ✅ 1060
+              1060
             END
-            "You've already submitted the answers to both parts."
           ]
 
           expect {
             load "2017/01.rb"
-          }.to output(match_all(:include_ignoring_colors_and_spacing, outputs)).to_stdout
+          }.to output(
+            match_all(:include_ignoring_colors_and_spacing, outputs)
+          ).to_stdout
         end
       end
     end

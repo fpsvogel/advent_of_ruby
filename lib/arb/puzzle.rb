@@ -21,7 +21,7 @@ module Arb
     end
 
     on_any_fail = lambda do |part:, results:|
-      if results.include?(nil) || results.include?(:todo)
+      if results.empty? || results.include?(nil) || results.include?(:todo)
         if part == 1 && test_output_1.nil?
           Puzzle::Input.new(year:, day:).path # download input but don't open it
           Arb.open_in_editor Puzzle::Instructions.new(year:, day:).path
@@ -36,16 +36,13 @@ module Arb
       return if ENV["TEST"]
 
       instructions = Puzzle::Instructions.new(year:, day:).contents
-      correct_answer = instructions.scan(/Your puzzle answer was `([^`]+)`./).flatten[part - 1]
+      answer = instructions.scan(/Your puzzle answer was `([^`]+)`./).flatten[part - 1]
       input = Puzzle::Input.new(year:, day:).contents
-      answers = Puzzle::Runner.new(year:, day:, part:, solutions:, input:, correct_answer:).run
+      results = Puzzle::Runner.new(year:, day:, part:, solutions:, input:, answer:).run
 
-      if correct_answer
-        puts "🙌 You've already submitted the answers to both parts.\n" if part == 2
-        return
-      end
+      return if answer
 
-      Puzzle::Submission.new(year:, day:, part:, answer: answers.first).submit
+      Puzzle::Submission.new(year:, day:, part:, answer: results.first).submit
     end
 
     tries = 0

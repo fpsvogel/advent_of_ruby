@@ -16,7 +16,7 @@ module Arb
       def get(path:)
         filename = "#{year}/#{day.to_s.rjust(2, "0")}.txt"
         if File.exist?(filename)
-          path ? filename : File.read(filename)
+          return path ? filename : File.read(filename)
         end
 
         input = Aoc.new(cookie: ENV["AOC_COOKIE"]).input(year:, day:).chomp

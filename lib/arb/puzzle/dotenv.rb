@@ -30,7 +30,7 @@ module Arb
 
       new_dotenv = existing_dotenv.dup
 
-      puts "🎄 Welcome to Advent of Code in Ruby! 🎄\n"
+      puts "Welcome to Advent of Code in Ruby! 🎄\n"
       puts "Let's start with some configuration.\n"
 
       unless existing_dotenv.has_key?("EDITOR_COMMAND")
