@@ -1,9 +1,9 @@
 require "benchmark"
 require "date"
-require "dotenv" # TODO hand-roll
-require "faraday" # TODO hand-roll
+require "net/http"
 require "pastel"
 require "reverse_markdown"
+require "uri"
 require "yaml"
 
 Dir[File.join(__dir__, "**", "*.rb")].each do |file|

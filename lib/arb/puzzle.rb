@@ -1,6 +1,6 @@
 module Arb
   def self.puzzle(test_input = nil, test_output_1 = nil, test_output_2 = nil)
-    Arb::Dotenv.load
+    Dotenv.load
 
     solution_file_path = caller_locations(1, 1)[0].path
     day = File.basename(solution_file_path).delete_suffix(".rb").to_i

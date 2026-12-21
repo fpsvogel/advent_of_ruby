@@ -53,8 +53,8 @@ module Arb
           REDDIT_PASSWORD
         ]
 
-        Dotenv.load
-        Dotenv.require_keys(reddit_api_keys)
+        ::Dotenv.load
+        ::Dotenv.require_keys(reddit_api_keys)
 
         reddit_api_kwargs = %i[client_id client_secret username password]
           .zip(reddit_api_keys.map { ENV[it] })

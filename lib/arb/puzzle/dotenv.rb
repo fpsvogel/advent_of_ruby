@@ -3,32 +3,13 @@ module Arb
     ENV_KEYS = ["EDITOR_COMMAND", "AOC_COOKIE"]
     DEFAULT_EDITOR_COMMAND = "code"
 
+    # Creates or completes a .env and loads it into ENV
     def self.load
-      create_if_nonexistent!
-      ::Dotenv.load
-      ::Dotenv.require_keys(*ENV_KEYS)
-    end
-
-    def self.generate_dotenv(new_dotenv)
-      new_dotenv.slice(*ENV_KEYS).map { |k, v|
-        "#{k}=#{v}"
-      }.join("\n") + "\n"
-    end
-
-    def self.refresh_aoc_cookie!
-      print "Uh oh, your Advent of Code session cookie has expired or was " \
-        "incorrectly entered. "
-      ENV["AOC_COOKIE"] = input_aoc_cookie
-      new_dotenv = ::Dotenv.parse(".env").dup
-      new_dotenv["AOC_COOKIE"] = ENV["AOC_COOKIE"]
-      File.write(".env", generate_dotenv(new_dotenv))
-    end
-
-    private_class_method def self.create_if_nonexistent!
-      existing_dotenv = ::Dotenv.parse(".env")
+      existing_dotenv = parse_dotenv
+      existing_dotenv.slice(*ENV_KEYS).each do |k, v|
+        ENV[k] = v
+      end
       return if ENV_KEYS.all? { existing_dotenv.has_key?(it) }
-
-      new_dotenv = existing_dotenv.dup
 
       puts "Welcome to Advent of Code in Ruby! 🎄\n"
       puts "Let's start with some configuration.\n"
@@ -38,16 +19,32 @@ module Arb
         print PASTEL.green("> ")
         editor_command = $stdin.gets.strip
         editor_command = DEFAULT_EDITOR_COMMAND if editor_command.empty?
-        new_dotenv["EDITOR_COMMAND"] = editor_command
+        ENV["EDITOR_COMMAND"] = editor_command
       end
 
       puts("\n")
 
       unless existing_dotenv.has_key?("AOC_COOKIE")
-        new_dotenv["AOC_COOKIE"] = input_aoc_cookie
+        ENV["AOC_COOKIE"] = input_aoc_cookie
       end
 
-      File.write(".env", generate_dotenv(new_dotenv))
+      write_dotenv
+    end
+
+    def self.write_dotenv
+      dotenv_contents =
+        ENV.slice(*ENV_KEYS).map { |k, v|
+          "#{k}=#{v}"
+        }.join("\n") + "\n"
+
+      File.write(".env", dotenv_contents)
+    end
+
+    def self.refresh_aoc_cookie!
+      print "Uh oh, your Advent of Code session cookie has expired or was " \
+        "incorrectly entered. "
+      ENV["AOC_COOKIE"] = input_aoc_cookie
+      write_dotenv
     end
 
     private_class_method def self.input_aoc_cookie
@@ -68,6 +65,15 @@ module Arb
       end
 
       aoc_cookie
+    end
+
+    private_class_method def self.parse_dotenv
+      return {} unless File.exist?(".env")
+
+      File.read(".env")
+        .lines
+        .map { it.chomp.split("=") }
+        .to_h
     end
   end
 end

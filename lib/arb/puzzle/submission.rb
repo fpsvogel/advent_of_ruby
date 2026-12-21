@@ -27,7 +27,7 @@ module Arb
             .sub(/ \[\[.+/, "")
 
           if short_message.start_with?("That's the right answer!")
-            puts "⭐ #{short_message}"
+            puts short_message
 
             if part == 1
               instructions_path = Instructions.new(year:, day:).overwrite

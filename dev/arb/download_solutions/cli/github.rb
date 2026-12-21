@@ -102,8 +102,8 @@ module Arb
 
         github_token = "GITHUB_TOKEN"
 
-        Dotenv.load
-        Dotenv.require_keys([github_token])
+        ::Dotenv.load
+        ::Dotenv.require_keys([github_token])
 
         @github_api = Api::Github.new(auth_token: ENV[github_token])
       end

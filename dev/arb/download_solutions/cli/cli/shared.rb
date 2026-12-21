@@ -11,10 +11,11 @@ module Arb
       end
 
       private_class_method def self.years_and_max_days(year: nil)
-        if @years_and_max_days
-          return (year ? @years_and_max_days.slice(year) : @years_and_max_days)
-        end
+        all = (@years_and_max_days ||= build_years_and_max_days)
+        year ? all.slice(year) : all
+      end
 
+      private_class_method def self.build_years_and_max_days
         max_year =
           if Date.today.month == 12
             Date.today.year
@@ -22,7 +23,7 @@ module Arb
             Date.today.year - 1
           end
 
-        @years_and_max_days = (2015..max_year).map { |current_year|
+        (2015..max_year).map { |current_year|
           max_day = (current_year.to_i >= 2025) ? 12 : 25 # only 12 days starting in 2025
 
           if current_year == Date.today.year
@@ -31,12 +32,6 @@ module Arb
             [current_year, max_day]
           end
         }.to_h
-
-        if year
-          @years_and_max_days = @years_and_max_days.slice(year)
-        end
-
-        @years_and_max_days
       end
 
       private_class_method def self.validate_year_and_day(year:, day:)
