@@ -10,29 +10,35 @@
 #   arb test 2018 # tests of 2018
 
 require "date"
+require "benchmark"
 
-ENV["MINIMAL_OUTPUT"] = true
+ENV["MINIMAL_OUTPUT"] = "true"
 
 def run_year(year)
   Dir.glob("#{year}/*.rb") do |filename|
-    next unless filename.match?(/\A\d\d\d\d_\d\d\.rb\z/)
+    next unless filename.match?(/\A\d\d\d\d\/\d\d\.rb\z/)
     load filename
   end
 end
 
 test_arg_index = ARGV.index { it.start_with?("test") }
 if test_arg_index
-  ENV["TEST"] = true
+  ENV["TEST"] = "true"
   ARGV.delete_at(test_arg_index)
 end
 
 year = ARGV.first
-if year
-  run_year(year)
-  puts "Ran tests#{" and real input" unless ENV["TEST"]} for #{year}."
-else
-  2015.upto(Date.today.year) do |year|
+
+run_time = Benchmark.realtime do
+  if year
     run_year(year)
+    print "\nRan tests#{" and real input" unless ENV["TEST"]} for #{year}"
+  else
+    2015.upto(Date.today.year) do |year|
+      run_year(year)
+    end
+    print "\nRan tests#{" and real input" unless ENV["TEST"]} for all years"
   end
-  puts "Ran tests#{" and real input" unless ENV["TEST"]} for all years."
 end
+
+puts " in #{"%.6f" % run_time} seconds."

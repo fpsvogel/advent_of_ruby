@@ -20,33 +20,42 @@ module Arb
           run_time = Benchmark.realtime do
             result = solution.call(input)
           end
+          results << result
+
           solution_suffix = solution.name.to_s.delete_prefix("part_#{part}").delete_prefix("_")
           solution_suffix_note = " `#{PASTEL.blue.bold(solution_suffix)}`" unless solution_suffix.empty?
 
           part_name = "#{year}##{day.to_s.rjust(2, "0")}.#{part}#{solution_suffix_note}"
 
-          puts "Result for #{part_name}:" unless ENV["MINIMAL_OUTPUT"]
+          if ENV["MINIMAL_OUTPUT"]
+            next unless answer
 
-          if answer
             if result.to_s == answer
-              puts PASTEL.green.bold(result.inspect) unless ENV["MINIMAL_OUTPUT"]
-            elsif ENV["MINIMAL_OUTPUT"]
-              puts PASTEL.red.bold("#{year}/#{day.to_s.rjust(2, "0")}.rb") + "#{result.inspect}. Incorrect! The answer is #{answer}"
+              print PASTEL.green(".")
             else
-              puts PASTEL.red.bold(result.inspect) + ". Incorrect! The answer is #{answer}"
+              puts
+              puts PASTEL.red.bold("#{year}/#{day.to_s.rjust(2, "0")}.rb") + "#{result.inspect}. Incorrect! The answer is #{answer}"
             end
           else
-            puts PASTEL.bright_white.bold(result.inspect)
-          end
+            puts "Result for #{part_name}:"
 
-          if solutions.count > 1
-            puts "(obtained in #{PASTEL.cyan("%.6f" % run_time)} seconds)" unless ENV["MINIMAL_OUTPUT"]
-          else
-            puts "(obtained in #{"%.6f" % run_time} seconds)" unless ENV["MINIMAL_OUTPUT"]
-          end
+            if answer
+              if result.to_s == answer
+                puts PASTEL.green.bold(result.inspect)
+              else
+                puts PASTEL.red.bold(result.inspect) + ". Incorrect! The answer is #{answer}"
+              end
+            else
+              puts PASTEL.bright_white.bold(result.inspect)
+            end
 
-          results << result
-          puts
+            if solutions.count > 1
+              puts "(obtained in #{PASTEL.cyan("%.6f" % run_time)} seconds)"
+            else
+              puts "(obtained in #{"%.6f" % run_time} seconds)"
+            end
+            puts
+          end
         end
 
         results

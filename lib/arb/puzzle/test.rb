@@ -40,6 +40,7 @@ module Arb
             message = "Failed #{year}##{day}.#{part}"
             message += ": #{solution.name}" if solutions.count > 1 && solution.name.length > 6
             message = PASTEL.red.bold("#{message}.")
+            puts "\n" if ENV["TEST"]
             puts "#{message} Expected #{test_output.inspect}, got #{result.inspect}."
             result
           end
@@ -47,6 +48,8 @@ module Arb
             on_any_fail.call(part:, results: failed_results)
             break
           end
+
+          print PASTEL.green(".") if ENV["MINIMAL_OUTPUT"] && ENV["TEST"]
 
           on_each_pass.call(part:, solutions:)
         end
