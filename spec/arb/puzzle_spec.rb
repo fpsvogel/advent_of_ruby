@@ -1,4 +1,4 @@
-require "arb/arb"
+require "arb"
 require "tmpdir"
 
 describe Arb do

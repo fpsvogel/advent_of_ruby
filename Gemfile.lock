@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    advent_of_ruby (0.4.1)
+    advent_of_ruby (0.5.0)
       benchmark (~> 0.4)
       pastel (~> 0.8)
       reverse_markdown (~> 2.0)
