@@ -14,10 +14,23 @@ require "benchmark"
 
 ENV["MINIMAL_OUTPUT"] = "true"
 
+module Arb
+  # Enables this script to `load` each puzzle file in an anonymous module that Arb
+  # has access to, in order to avoid conflicting top-level definitions.
+  def self.with_anonymous_module
+    @module = Module.new
+    yield @module
+  ensure
+    @module = nil
+  end
+end
+
 def run_year(year)
   Dir.glob("#{year}/*.rb") do |filename|
     next unless filename.match?(/\A\d\d\d\d\/\d\d\.rb\z/)
-    load filename
+    Arb.with_anonymous_module do |anonymous_module|
+      load filename, anonymous_module
+    end
   end
 end
 

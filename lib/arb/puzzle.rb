@@ -7,17 +7,27 @@ module Arb
     sep_index = solution_file_path.rindex("/")
     year = solution_file_path[sep_index - 4..sep_index - 1].to_i
 
-    solutions = Object.private_instance_methods(false)
+    # see bin/arb
+    context = @module || Object
+    receiver = @module ? Object.new.extend(@module) : self
+
+    solutions = (context.private_instance_methods(false) +
+        context.instance_methods(false))
       .select { it.start_with?("part_") }
-      .map { method(it) }
+      .map { context.instance_method(it).bind(receiver) }
       .select { it.source_location.first == solution_file_path }
     solutions_1 = solutions.select { it.name.start_with?("part_1") }
     solutions_2 = solutions.select { it.name.start_with?("part_2") }
 
     if solutions_1.empty?
+      if ENV["MINIMAL_OUTPUT"]
+        puts PASTEL.red.bold("#{year}##{day.to_s.rjust(2, "0")} missing #part_1.")
+        return
+      end
       Puzzle::Input.new(year:, day:).path # download input but don't open it
       Arb.open_in_editor Puzzle::Instructions.new(year:, day:).path
       puts "Now add #{File.basename(solution_file_path)}#part_1."
+      return
     end
 
     on_any_fail = lambda do |part:, results:|
