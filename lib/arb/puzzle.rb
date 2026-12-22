@@ -40,9 +40,10 @@ module Arb
       input = Puzzle::Input.new(year:, day:).contents
       results = Puzzle::Runner.new(year:, day:, part:, solutions:, input:, answer:).run
 
-      return if answer
+      return false if answer
 
       Puzzle::Submission.new(year:, day:, part:, answer: results.first).submit
+      true
     end
 
     tries = 0

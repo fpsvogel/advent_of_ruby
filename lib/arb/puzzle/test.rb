@@ -36,22 +36,23 @@ module Arb
             .select { |solution, result| result != test_output }
 
           failed_results = failures.map do |solution, result|
-            next result if result == :skip
-            message = "Failed #{year}##{day}.#{part}"
+            next result if %i[skip help solutions].include?(result)
+            message = "Failed test #{year}##{day}.#{part}"
             message += ": #{solution.name}" if solutions.count > 1 && solution.name.length > 6
             message = PASTEL.red.bold("#{message}.")
             puts "\n" if ENV["TEST"]
             puts "#{message} Expected #{test_output.inspect}, got #{result.inspect}."
             result
           end
-          if failed_results.reject { it == :skip }.any?
+          unless failed_results.reject { it == :skip }.empty?
             on_any_fail.call(part:, results: failed_results)
             break
           end
 
           print PASTEL.green(".") if ENV["MINIMAL_OUTPUT"] && ENV["TEST"]
 
-          on_each_pass.call(part:, solutions:)
+          submitted = on_each_pass.call(part:, solutions:)
+          break if submitted
         end
       end
     end

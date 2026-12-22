@@ -4,7 +4,6 @@ PATH
     advent_of_ruby (0.4.1)
       benchmark (~> 0.4)
       pastel (~> 0.8)
-      rake (~> 13.0)
       reverse_markdown (~> 2.0)
       yaml (~> 0.4.0)
 
@@ -77,6 +76,7 @@ DEPENDENCIES
   dotenv (~> 3.0)
   faraday (~> 2.0)
   faraday-retry (~> 2.0)
+  rake (~> 13.0)
   redcarpet (~> 3.0)
   rspec (~> 3.0)
   thor (~> 1.0)

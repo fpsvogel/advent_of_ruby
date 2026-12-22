@@ -20,8 +20,6 @@ module Arb
           return path ? filename : File.read(filename)
         end
 
-        url = "https://adventofcode.com/#{year}/day/#{day}"
-
         response = Aoc.new(cookie: ENV["AOC_COOKIE"]).instructions(year:, day:)
         instructions = response.match(/(?<=<main>).+(?=<\/main>)/m).to_s
         markdown_instructions = ReverseMarkdown.convert(instructions).strip
@@ -30,7 +28,6 @@ module Arb
           .sub(/\nTo begin, \[get your puzzle input\].+/m, "")
           .sub(/\n<form method="post".+/m, "")
           .sub(/\nAt this point, you should \[return to your Advent calendar\].+/m, "")
-          .concat("\n#{url}\n")
 
         File.write(filename, markdown_instructions)
         path ? filename : markdown_instructions

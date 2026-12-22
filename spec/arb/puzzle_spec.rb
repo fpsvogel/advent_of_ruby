@@ -47,7 +47,7 @@ describe Arb do
           outputs = [
             "What's the shell command to start your editor?",
             "What's your Advent of Code session cookie?",
-            "Failed 2017#1.1. Expected 16, got 999."
+            "Failed test 2017#1.1. Expected 16, got 999."
           ]
 
           expect {
@@ -101,8 +101,8 @@ describe Arb do
 
           expect {
             load "2017/01.rb"
-          }.to output(
-            include_ignoring_colors_and_spacing("Failed 2017#1.1. Expected 16, got :solutions.")
+          }.to not_output(
+            include_ignoring_colors_and_spacing("Failed test 2017#1.1. Expected 16, got :solutions.")
           ).to_stdout
 
           expect(File).to exist("2017/01_1.md")

@@ -42,6 +42,9 @@ module Arb
         end
 
         response
+      rescue Socket::ResolutionError
+        puts PASTEL.red.bold("Connection error. Try again.")
+        exit
       end
     end
   end
