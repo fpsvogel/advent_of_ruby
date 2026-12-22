@@ -164,7 +164,7 @@ describe Arb do
         in_spec_dir do
           Dir.mkdir("2017")
           File.write("2017/01.rb", part_2_solved)
-          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n")
+          File.write("2017/01.md", "## Day 1\n\nSome instructions.\n\nYour puzzle answer was `1177`.\n\n## --- Part Two ---\n\nMore instructions.\n")
 
           outputs = [
             "Result for 2017#01.2:\n1060",
@@ -179,6 +179,8 @@ describe Arb do
           }.to output(
             match_all(:include_ignoring_colors_and_spacing, outputs)
           ).to_stdout
+
+          expect(File.read("2017/01.md")).to include("Both parts of this puzzle are complete!")
         end
       end
     end

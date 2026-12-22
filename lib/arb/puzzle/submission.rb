@@ -33,6 +33,14 @@ module Arb
               instructions_path = Instructions.new(year:, day:).overwrite
               puts "Downloaded instructions for Part Two."
               Arb.open_in_editor instructions_path
+            else
+              instructions_path = Instructions.new(year:, day:).path
+              unless (contents = File.read(instructions_path)).include?("Both parts of this puzzle are complete!")
+                File.write(
+                  instructions_path,
+                  "#{contents}\nYour puzzle answer was `#{answer}`.\n\nBoth parts of this puzzle are complete! They provide two gold stars: \\*\\*\n"
+                )
+              end
             end
           elsif short_message.start_with?("You don't seem to be solving the right level.")
             Instructions.new(year:, day:).overwrite
