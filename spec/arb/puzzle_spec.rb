@@ -195,7 +195,7 @@ describe Arb do
           expect {
             load "2017/01.rb"
           }.to output(
-            include("Oops, you forgot to add test output for Part Two!")
+            include("Oops, you forgot to add test output for Part Two in 2017#01!")
           ).to_stdout
         end
       end
