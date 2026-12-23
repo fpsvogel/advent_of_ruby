@@ -74,6 +74,12 @@ If the test input for Part Two is different than for Part One, make it an array:
 test = [["test input 1", "test input 2"], 1234, 5678]
 ```
 
+For each part that has multiple test cases, make its input and its output an array. Here's an example of Part One (but not Part Two) having two test cases:
+
+```ruby
+test = [[["test input 1a", "test input 1b"], "test input 2"], [12, 34], 5678]
+```
+
 You can add variant solutions too:
 
 ```ruby
