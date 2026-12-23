@@ -1,8 +1,7 @@
-## TODO
+## [0.5.0] - 2026-12-23
 
-- remove `arb run --spec` option (give `arb spec` year/day args instead)
-- C solutions
-- before: lib 911, spec 780, dev 846, bin 60
+- Redesigned as a library instead of a framework for a simpler UX and less code.
+- Removed runtime dependencies: `rspec`, `dotenv`, `faraday`.
 
 ## [0.4.1] - 2026-02-18
 
