@@ -25,9 +25,9 @@ require "arb"
 Arb.puzzle
 ```
 
-This downloads the puzzle input and instructions into the same directory.
+Then when you run the file (`ruby 2026/01.rb`), the puzzle input and instructions will be downloaded into the year directory. (And if this is your first time running the gem, you'll be prompted for your Advent of Code session cookie and your editor command.)
 
-Then add your solution, as well as test input and output from the puzzle instructions:
+Once you've read the instructions, add your solution as well as test input and output from the puzzle instructions:
 
 ```ruby
 def part_1(input) # `input` is a string
